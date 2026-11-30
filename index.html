@@ -14,13 +14,13 @@
 <meta property="og:title" content="Черномор-Спорт — фитнес-клуб в Сочи, Старая Мацеста">
 <meta property="og:description" content="Тренажёрный зал, кроссфит, боевые искусства, массаж, солярий в Старой Мацесте. Лечебный переулок, 2, корпус 5, Сочи.">
 <meta property="og:url" content="https://chernomorsport.ru/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1200&q=80">
+<meta property="og:image" content="https://chernomorsport.ru/zone-zal.jpg">
 <meta property="og:locale" content="ru_RU">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Черномор-Спорт — фитнес-клуб в Сочи, Старая Мацеста">
 <meta name="twitter:description" content="Тренажёрный зал, кроссфит, боевые искусства, массаж, солярий в Старой Мацесте. Лечебный переулок, 2, корпус 5, Сочи.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=1200&q=80">
+<meta name="twitter:image" content="https://chernomorsport.ru/zone-zal.jpg">
 
 <meta name="robots" content="index, follow, max-image-preview:large">
 
@@ -108,15 +108,15 @@
     {
       "@type": "Question",
       "name": "Как записаться на тренировку?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Проще всего написать в MAX или позвонить по телефону +7 918 990-60-90."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Для записи напишите клубу в MAX или позвоните по телефону +7 918 990-60-90."}
     }
   ]
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="privacy.css">
 
 <style>
   :root{
@@ -201,7 +201,7 @@
   .athlete-text p{color:#C9C9C7;font-size:15px;margin-bottom:20px;max-width:440px;}
 
   /* Action break banner */
-  .action-break{position:relative;min-height:340px;display:flex;align-items:center;background:url('https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?w=1600&q=80') center/cover;border-bottom:2px solid var(--sea);}
+  .action-break{position:relative;min-height:340px;display:flex;align-items:center;background:url('zone-zal.jpg') center/cover;border-bottom:2px solid var(--sea);}
   .action-break::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,12,14,0.92) 30%,rgba(7,12,14,0.45) 100%);}
   .action-break-content{position:relative;z-index:2;}
   .action-break h2{font-size:clamp(28px,7vw,48px);color:var(--white);max-width:560px;}
@@ -413,8 +413,6 @@
   .contact-list li{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:14px;}
   .contact-list li span:first-child{color:var(--grey);font-family:var(--f-sub);text-transform:uppercase;font-size:12px;letter-spacing:1px;}
   .contact-list li span:last-child{color:var(--white);font-weight:600;}
-  .map-placeholder{background:var(--black-3);border:1px solid var(--line);aspect-ratio:16/11;overflow:hidden;}
-  .map-placeholder iframe{width:100%;height:100%;border:0;filter:grayscale(0.3) contrast(1.1);}
 
   footer{padding:28px 0;text-align:center;color:var(--grey);font-size:13px;font-family:var(--f-sub);}
   footer a{color:var(--sea-bright);}
@@ -837,19 +835,12 @@
       <div class="schedule-row"><span>Утренний фитнес для женщин</span><span>по расписанию тренера</span><span>—</span></div>
       <div class="schedule-row"><span>Бокс (перс.)</span><span>по расписанию тренера</span><span>—</span></div>
     </div>
-    <script>
-      fetch('https://chernomor-schedule-admin.onrender.com/schedule.json')
-        .then(function(r){ return r.json(); })
-        .then(function(items){
-          var grid = document.getElementById('schedule-grid');
-          var html = '<div class="schedule-row schedule-head"><span>Направление</span><span>Пн–Сб</span><span>Вс</span></div>';
-          items.forEach(function(item){
-            html += '<div class="schedule-row"><span>' + item.name + '</span><span>' + item.col1 + '</span><span>' + item.col2 + '</span></div>';
-          });
-          grid.innerHTML = html;
-        })
-        .catch(function(){ /* оставляем текущее расписание, если сервис не ответил */ });
-    </script>
+    <div class="schedule-update">
+      <button class="btn-secondary" type="button" id="schedule-refresh" hidden>Обновить расписание</button>
+      <p id="schedule-status" role="status"></p>
+      <small id="schedule-source" hidden>По кнопке браузер обращается к сервису расписания на Render.</small>
+    </div>
+    <script src="schedule.js" defer></script>
     <div class="price-disclaimer">🕗 Часы зала, расписание детской группы ММА и солярия — подтверждены по официальным сторис клуба. Точное время остальных групповых направлений уточняется у администрации — впишем, как только пришлют.</div>
   </div>
 </section>
@@ -1102,7 +1093,7 @@
     </details>
     <details class="faq-item">
       <summary>Как записаться на тренировку?</summary>
-      <p>Проще всего написать в MAX или позвонить по телефону +7 918 990-60-90.</p>
+      <p>Для записи напишите клубу в MAX или позвоните по телефону +7 918 990-60-90.</p>
     </details>
   </div>
 </section>
@@ -1124,11 +1115,13 @@
       <div class="hero-actions" style="margin-top:26px;">
         <a class="btn-primary" href="https://max.ru/u/f9LHodD0cOJ7XGic3nD1bbNMz1jeeVSo3uOQeUsKXAWq9sYuB1rTm_F3HOw" target="_blank" rel="noopener">Написать в MAX</a>
         <a class="btn-secondary" href="https://yandex.ru/maps/org/chernomor_sport_klub/90886688577/" target="_blank" rel="noopener">Отзывы на Яндекс Картах</a>
-        <a class="btn-secondary" href="https://2gis.ru/sochi/firm/70000001020929503" target="_blank" rel="noopener">Открыть на карте 2ГИС</a>
       </div>
     </div>
-    <div class="map-placeholder">
-      <iframe src="https://yandex.ru/map-widget/v1/?ll=39.805392%2C43.567167&z=16&pt=39.805392,43.567167,pm2rdm" title="Черномор-Спорт на карте" loading="lazy" allowfullscreen></iframe>
+    <div class="route-card">
+      <h3>Как добраться</h3>
+      <p>Лечебный переулок, 2, корпус 5, Сочи</p>
+      <a class="btn-secondary" href="https://yandex.ru/maps/org/chernomor_sport_klub/90886688577/" target="_blank" rel="noopener noreferrer">Открыть Яндекс Карты</a>
+      <a class="btn-secondary" href="https://2gis.ru/sochi/firm/70000001020929503" target="_blank" rel="noopener noreferrer">Открыть 2ГИС</a>
     </div>
   </div>
 </section>
@@ -1136,6 +1129,9 @@
 <footer>
   <div class="wrap">
     © 2026 ЧЕРНОМОР-СПОРТ · Лечебный переулок, 2, корпус 5, Сочи · <a href="tel:+79189906090">+7 918 990-60-90</a>
+    <nav class="privacy-links" aria-label="Персональные данные">
+      <a href="privacy.html">Политика обработки персональных данных</a>
+    </nav>
     <br><a class="site-credit" href="https://007-a.ru/?utm_source=chernomorsport.ru&amp;utm_medium=footer&amp;utm_campaign=signature" target="_blank" rel="noopener" aria-label="Разработка сайта 007—A">Разработка сайта <strong>007—A</strong> <span aria-hidden="true">↗</span></a>
   </div>
 </footer>
